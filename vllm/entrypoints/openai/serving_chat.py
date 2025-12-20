@@ -861,6 +861,11 @@ class OpenAIServingChat(OpenAIServing):
                             delta_message = DeltaMessage(content=delta_text)
                         else:
                             delta_message = None
+                        # Count reasoning tokens for Harmony (analysis channel)
+                        is_reasoning = (
+                            delta_message is not None
+                            and delta_message.reasoning is not None
+                        )
                     # handle streaming deltas for tools with named tool_choice
                     elif tool_choice_function_name:
                         if (
